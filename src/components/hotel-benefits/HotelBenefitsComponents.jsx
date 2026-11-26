@@ -7,6 +7,7 @@ import watermarkImage from '../../assets/hotel-benefits/watermark.png'
 import detailHeroBg from '../../assets/hotel-benefits/detail-hero-bg.png'
 import detailTitleIconLeft from '../../assets/hotel-benefits/detail-title-icon-left.svg'
 import detailTitleIconRight from '../../assets/hotel-benefits/detail-title-icon-right.svg'
+import detailTableCheck from '../../assets/hotel-benefits/detail-table-check.svg'
 import benefitIconPoints from '../../assets/hotel-benefits/benefit-icon-points.svg'
 import benefitIconLateCheckout from '../../assets/hotel-benefits/benefit-icon-late-checkout.svg'
 import benefitIconBookingHold from '../../assets/hotel-benefits/benefit-icon-booking-hold.svg'
@@ -82,7 +83,7 @@ export function HotelBenefitsSectionTitle({ icon, title }) {
 
 /* 品牌权益卡：Figma 3483:64733 —— 351×122；白 1px 边框 r8 p12 flex-col gap10 overflow-clip；
    标题 20px Medium 黑84 lh28 + chevron_right_small 20×20 gap4；
-   权益行 gap8，每项 flex-1 flex-col gap2：icon 容器 p6 r13.714 渐变玻璃 + 24×24 icon，label 12px/20 黑84 */
+   权益项宽 75px，靠左排列，间距 8px；图标底板内边距 6px，图标与文字在各项内居中 */
 export function HotelBenefitsBrandCard({ card }) {
   return (
     <article className="hotel-benefits-brand-card">
@@ -229,8 +230,8 @@ export function HotelBenefitsDetailNavBar({ title }) {
   )
 }
 
-/* 会员权益表格：5 列 —— 表头 5 个档位 title 样式；数据行 = 权益名 + 4 值；
-   单元格 p8 flex-1 居中 0.5px rgba(0,0,0,0.12) 边框（末行去底边、末列去右边） */
+/* 会员权益表格：5 列 —— 表头 5 个档位；数据行 = 权益名 + 4 值，布尔值 true 显示对号；
+   单元格等宽居中，使用 0.5px 分隔线（末行去底边、末列去右边） */
 export function HotelBenefitsDetailTable({ tiers, benefitRows }) {
   return (
     <div className="hotel-benefits-detail-table">
@@ -251,7 +252,9 @@ export function HotelBenefitsDetailTable({ tiers, benefitRows }) {
           </span>
           {row.values.map((value, index) => (
             <span className="hotel-benefits-detail-table__cell" key={index}>
-              {value}
+              {value === true ? (
+                <img alt="有此权益" height={16} src={detailTableCheck} width={16} />
+              ) : value}
             </span>
           ))}
         </div>

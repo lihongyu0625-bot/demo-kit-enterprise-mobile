@@ -162,14 +162,14 @@
   color: var(--color-alpha-black-84);
 }
 
-/* 权益行：gap8 均分；每项 icon 容器(36) + gap2 + label(20) = 58 */
+/* 三项和四项沿用相同的列宽和间距，较窄的容器允许收缩 */
 .hotel-benefits-brand-card__benefits {
   display: flex;
   gap: 8px;
 }
 
 .hotel-benefits-brand-card__benefit {
-  flex: 1;
+  flex: 0 1 75px;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -177,7 +177,7 @@
   gap: 2px;
 }
 
-/* icon 容器：p6 → 36×36，r13.714 玻璃渐变 + blur2 */
+/* 36×36 的图标底板，使用设计稿的纵向白色渐变 */
 .hotel-benefits-brand-card__benefit-icon-wrap {
   display: flex;
   align-items: center;
@@ -185,10 +185,10 @@
   padding: 6px;
   border-radius: 13.714px;
   background: linear-gradient(
-    135deg,
+    to bottom,
     rgba(255, 255, 255, 0.36) 0%,
-    rgba(255, 255, 255, 0.48) 50%,
-    rgba(135, 155, 205, 0.6) 100%
+    rgba(255, 255, 255, 0.48) 100%,
+    rgba(255, 255, 255, 0.6) 100%
   );
   backdrop-filter: blur(2px);
 }
@@ -547,7 +547,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px;
+  padding: 8px 4px;
   border-right: 0.5px solid var(--color-alpha-black-12);
   border-bottom: 0.5px solid var(--color-alpha-black-12);
   font-size: 12px;
